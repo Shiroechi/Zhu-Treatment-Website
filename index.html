@@ -3,1057 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zhu Brows & House of Treatment</title>
+  <title>Zhu Brows & House of Treatment | Salon & Kecantikan Samarinda</title>
   
-  <!-- ==================== THUMBNAIL & FAVICON ==================== -->
+  <meta name="description" content="Zhu Brows & House of Treatment adalah destinasi kecantikan di Samarinda. Melayani Sulam Alis, Hair Spa, Facial, Balinese Massage, dan Bridal. Tersedia 3 cabang.">
+  <meta name="keywords" content="salon samarinda, sulam alis samarinda, perawatan wajah samarinda, hair spa, bridal makeup, zhu treatment">
+  
   <link rel="icon" type="image/png" href="logo.png" />
   
   <meta property="og:title" content="Zhu Brows & House of Treatment" />
   <meta property="og:description" content="Rawat Diri, Rayakan Dirimu. Layanan perawatan wajah, rambut, dan tubuh di Samarinda." />
   <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
-  
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zhu Brows & House of Treatment" />
-  <meta name="twitter:description" content="Rawat Diri, Rayakan Dirimu. Layanan perawatan wajah, rambut, dan tubuh di Samarinda." />
-  <meta name="twitter:image" content="logo.png" />
 
-  <!-- ==================== FONTS ==================== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   
-  <style>
-    /* ---------- RESET & BASE ---------- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --cream: #F4D9B5;
-      --soft-gold: #EDCA83;
-      --burgundy: #770523;
-      --deep-burgundy: #53131E;
-      --dark-brown: #231919;
-
-      --shadow: 0 18px 50px rgba(35, 25, 25, 0.14);
-      --radius: 24px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", sans-serif;
-      background: var(--cream);
-      color: var(--dark-brown);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-family: "Playfair Display", serif;
-      font-weight: 500;
-      line-height: 1.2;
-      color: var(--dark-brown);
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin-inline: auto;
-    }
-
-    /* ---------- NAVBAR ---------- */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 12px 0;
-      background: rgba(244, 217, 181, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(119, 5, 35, 0.14);
-      transition: background 0.3s ease;
-    }
-
-    .navbar .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo img {
-      height: 65px;
-      width: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply; 
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .nav-links a {
-      opacity: 0.78;
-      transition: opacity 0.25s, color 0.25s;
-    }
-
-    .nav-links a:hover {
-      opacity: 1;
-      color: var(--burgundy);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--burgundy);
-      color: var(--cream);
-      border: 1px solid var(--burgundy);
-    }
-
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--burgundy);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--deep-burgundy);
-      color: var(--deep-burgundy);
-    }
-
-    .btn-outline:hover {
-      background: var(--soft-gold);
-      border-color: var(--soft-gold);
-      color: var(--dark-brown);
-    }
-
-    /* ---------- HERO ---------- */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 160px 0 90px;
-      background:
-        radial-gradient(ellipse at 75% 30%, rgba(237, 202, 131, 0.45) 0%, transparent 60%),
-        var(--cream);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero-text .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      border-bottom: 1px solid var(--burgundy);
-      padding-bottom: 8px;
-      margin-bottom: 24px;
-      font-weight: 600;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(2.6rem, 5vw, 4rem);
-      margin-bottom: 24px;
-    }
-
-    .hero-text h1 em {
-      font-style: italic;
-      color: var(--burgundy);
-    }
-
-    .hero-text p {
-      font-size: 1.05rem;
-      color: rgba(83, 19, 30, 0.82);
-      max-width: 460px;
-      margin-bottom: 36px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-image-frame {
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 4 / 5;
-      border-radius: 200px 200px 24px 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: var(--soft-gold);
-    }
-
-    .hero-image-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-badge {
-      position: absolute;
-      bottom: 24px;
-      left: -20px;
-      background: rgba(244, 217, 181, 0.94);
-      backdrop-filter: blur(10px);
-      padding: 18px 26px;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(119, 5, 35, 0.12);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--deep-burgundy);
-    }
-
-    .hero-badge strong {
-      display: block;
-      font-family: "Playfair Display", serif;
-      font-size: 1.1rem;
-      color: var(--burgundy);
-    }
-
-    /* ---------- SECTION ---------- */
-    .section {
-      padding: 110px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 70px;
-    }
-
-    .section-header .overline {
-      font-size: 0.72rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      margin-bottom: 18px;
-    }
-
-    .section-header p {
-      color: rgba(83, 19, 30, 0.78);
-      font-size: 1rem;
-    }
-
-    /* ---------- ABOUT ---------- */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 70px;
-      align-items: center;
-    }
-
-    .about-image {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: var(--soft-gold);
-      box-shadow: var(--shadow);
-    }
-
-    .about-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .about-text h2 {
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      margin-bottom: 24px;
-    }
-
-    .about-text p {
-      color: rgba(83, 19, 30, 0.82);
-      margin-bottom: 18px;
-      font-size: 0.98rem;
-    }
-
-    .about-stats {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      margin-top: 40px;
-      flex-wrap: wrap; 
-    }
-
-    .stat {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .stat h3 {
-      font-family: "Inter", sans-serif;
-      font-size: 2.6rem;
-      font-weight: 600;
-      color: var(--burgundy);
-      line-height: 1;
-    }
-
-    .stat p {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--dark-brown);
-      opacity: 0.85;
-      font-weight: 500;
-    }
-
-    /* ---------- SERVICES ---------- */
-    .services {
-      background: var(--soft-gold);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .service-card {
-      border-radius: var(--radius);
-      background: var(--cream);
-      border: 1px solid rgba(119, 5, 35, 0.14);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      overflow: hidden; 
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-    }
-
-    .service-image-wrapper {
-      width: 100%;
-      height: 260px; 
-      background: linear-gradient(135deg, rgba(237, 202, 131, 0.4) 0%, rgba(237, 202, 131, 0.1) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid rgba(119, 5, 35, 0.08);
-      overflow: hidden;
-    }
-
-    .service-image {
-      width: 100%;
-      height: 100%;
-      object-fit: contain; 
-    }
-
-    .service-content {
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .service-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-    }
-
-    .service-card p {
-      font-size: 0.9rem;
-      color: rgba(83, 19, 30, 0.78);
-      line-height: 1.6;
-    }
-
-    /* ---------- GALLERY ---------- */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .gallery-item {
-      border-radius: 18px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      background: var(--soft-gold);
-      border: 1px solid rgba(119, 5, 35, 0.1);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.06);
-    }
-
-    /* ---------- TESTIMONIALS (CIRCULAR CAROUSEL) ---------- */
-    .testimonials {
-      background: var(--deep-burgundy);
-      overflow: hidden;
-    }
-
-    .testimonials .section-header .overline {
-      color: var(--soft-gold);
-    }
-
-    .testimonials .section-header h2 {
-      color: var(--cream);
-    }
-
-    .testimonials .section-header p {
-      color: rgba(244, 217, 181, 0.78);
-    }
-
-    .testimonial-carousel-wrapper {
-      position: relative;
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 0 10px;
-    }
-
-    .testimonial-track-container {
-      overflow: hidden;
-      width: 100%;
-      border-radius: var(--radius);
-    }
-
-    .testimonial-track {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-      width: 100%;
-    }
-
-    .testimonial-slide {
-      flex: 0 0 100%;
-      padding: 15px 10px;
-      box-sizing: border-box;
-    }
-
-    .testimonial-card {
-      background: var(--cream);
-      padding: 50px 60px;
-      border-radius: var(--radius);
-      box-shadow: 0 10px 30px rgba(35, 25, 25, 0.18);
-      border: 1px solid rgba(237, 202, 131, 0.5);
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-      height: 100%;
-    }
-
-    .testimonial-card .quote {
-      font-family: "Playfair Display", serif;
-      font-size: 3rem;
-      color: var(--burgundy);
-      line-height: 1;
-      margin-bottom: 10px;
-      opacity: 0.8;
-    }
-
-    .testimonial-card p {
-      font-size: 1.1rem;
-      color: rgba(83, 19, 30, 0.82);
-      font-style: italic;
-      line-height: 1.8;
-      margin-bottom: 30px;
-      flex: 1;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .author-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--soft-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      color: var(--burgundy);
-      font-size: 1.1rem;
-    }
-
-    .author-info strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--dark-brown);
-      letter-spacing: 0.5px;
-    }
-
-    /* Carousel Navigation Buttons */
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--soft-gold);
-      color: var(--dark-brown);
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      transition: all 0.3s ease;
-    }
-
-    .carousel-btn:hover {
-      background: var(--cream);
-      transform: translateY(-50%) scale(1.1);
-    }
-
-    .carousel-btn svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .prev-btn {
-      left: -60px;
-    }
-
-    .next-btn {
-      right: -60px;
-    }
-
-    /* ---------- CTA / CONTACT ---------- */
-    .contact {
-      background:
-        radial-gradient(ellipse at 0% 0%, rgba(119, 5, 35, 0.4) 0%, transparent 50%),
-        radial-gradient(ellipse at 100% 100%, rgba(237, 202, 131, 0.08) 0%, transparent 45%),
-        var(--dark-brown);
-      color: var(--cream);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 64px;
-    }
-
-    .contact-header .overline {
-      font-size: 0.72rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--soft-gold);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-
-    .contact-header h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      color: var(--cream);
-      margin-bottom: 18px;
-    }
-
-    .contact-header p {
-      color: rgba(244, 217, 181, 0.7);
-      font-size: 1rem;
-    }
-
-    /* ---------- BRANCH CARDS ---------- */
-    .branches-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 40px;
-    }
-
-    .branch-card {
-      background: rgba(244, 217, 181, 0.05);
-      border: 1px solid rgba(237, 202, 131, 0.18);
-      border-radius: 20px;
-      padding: 32px 28px;
-      transition: all 0.35s ease;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .branch-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--burgundy), var(--soft-gold));
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .branch-card:hover {
-      background: rgba(244, 217, 181, 0.09);
-      border-color: rgba(237, 202, 131, 0.4);
-      transform: translateY(-4px);
-    }
-
-    .branch-card:hover::before {
-      opacity: 1;
-    }
-
-    .branch-card.active {
-      background: rgba(244, 217, 181, 0.12);
-      border-color: var(--soft-gold);
-      box-shadow: 0 0 0 1px var(--soft-gold);
-    }
-
-    .branch-card.active::before {
-      opacity: 1;
-    }
-
-    .branch-map-hint {
-      font-size: 0.75rem;
-      color: var(--soft-gold);
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-      font-weight: 500;
-    }
-
-    .branch-card:hover .branch-map-hint {
-      opacity: 1;
-    }
-
-    .branch-card.active .branch-map-hint {
-      color: var(--cream);
-      opacity: 1;
-    }
-
-    .branch-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(237, 202, 131, 0.14);
-      border: 1px solid rgba(237, 202, 131, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      margin-bottom: 20px;
-    }
-
-    .branch-card h3 {
-      font-size: 1.3rem;
-      color: var(--cream);
-      margin-bottom: 10px;
-      letter-spacing: 0.3px;
-    }
-
-    .branch-card .branch-address {
-      font-size: 0.9rem;
-      color: rgba(244, 217, 181, 0.72);
-      line-height: 1.65;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .branch-hours {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: rgba(237, 202, 131, 0.1);
-      border: 1px solid rgba(237, 202, 131, 0.22);
-      border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-      color: var(--soft-gold);
-      align-self: flex-start;
-      font-weight: 500;
-    }
-
-    .branch-hours .clock {
-      font-size: 0.9rem;
-    }
-
-    /* ---------- CONTACT BOTTOM ---------- */
-    .contact-bottom {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .wa-card {
-      background: linear-gradient(140deg, rgba(237, 202, 131, 0.14) 0%, rgba(119, 5, 35, 0.22) 100%);
-      border: 1px solid rgba(237, 202, 131, 0.28);
-      border-radius: 20px;
-      padding: 34px 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .wa-card .wa-label {
-      font-size: 0.7rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--soft-gold);
-      font-weight: 500;
-    }
-
-    .wa-card h3 {
-      font-size: 1.4rem;
-      color: var(--cream);
-      line-height: 1.3;
-    }
-
-    .wa-card p {
-      font-size: 0.9rem;
-      color: rgba(244, 217, 181, 0.72);
-      line-height: 1.65;
-      margin-bottom: 8px;
-    }
-
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--soft-gold);
-      color: var(--dark-brown);
-      padding: 15px 28px;
-      border-radius: 999px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      font-size: 0.9rem;
-      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-      text-decoration: none;
-      margin-top: auto;
-      border: 1px solid var(--soft-gold);
-    }
-
-    .btn-wa:hover {
-      background: var(--cream);
-      border-color: var(--cream);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(237, 202, 131, 0.3);
-    }
-
-    .btn-wa svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    /* ---------- SOCIAL MEDIA CARD ---------- */
-    .social-card {
-      background: rgba(244, 217, 181, 0.05);
-      border: 1px solid rgba(237, 202, 131, 0.18);
-      border-radius: 20px;
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .social-card h3 {
-      font-family: "Inter", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--soft-gold);
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .social-card p {
-      font-size: 0.88rem;
-      color: rgba(244, 217, 181, 0.72);
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .social-links {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: rgba(244, 217, 181, 0.85);
-      font-size: 0.9rem;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
-
-    .social-link:hover {
-      color: var(--soft-gold);
-      transform: translateX(4px);
-    }
-
-    .social-link svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    /* ---------- MAP CARD ---------- */
-    .map-card {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(237, 202, 131, 0.25);
-      display: flex;
-      flex-direction: column;
-      background: rgba(244, 217, 181, 0.04);
-      min-height: 480px;
-    }
-
-    .map-card iframe {
-      width: 100%;
-      flex: 1;
-      min-height: 400px;
-      border: 0;
-      display: block;
-    }
-
-    .map-footer {
-      padding: 16px 22px;
-      background: rgba(244, 217, 181, 0.05);
-      border-top: 1px solid rgba(237, 202, 131, 0.15);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .map-footer .map-label {
-      font-size: 0.8rem;
-      color: rgba(244, 217, 181, 0.62);
-      letter-spacing: 0.3px;
-    }
-
-    .map-footer a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--soft-gold);
-      font-size: 0.78rem;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: color 0.25s ease, gap 0.25s ease;
-    }
-
-    .map-footer a:hover {
-      color: var(--cream);
-      gap: 12px;
-    }
-
-    /* ---------- FOOTER ---------- */
-    .footer {
-      background: var(--dark-brown);
-      border-top: 1px solid rgba(237, 202, 131, 0.12);
-      padding: 40px 0 30px;
-      color: rgba(244, 217, 181, 0.58);
-      font-size: 0.8rem;
-      text-align: center;
-    }
-
-    .footer-logo {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .footer-logo img {
-      height: 80px;
-      width: auto;
-      opacity: 0.85;
-      mix-blend-mode: screen; 
-    }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 992px) {
-      .hero-grid,
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
+  <!-- SCHEMA MARKUP LOCAL BUSINESS -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    "name": "Zhu Brows & House of Treatment",
+    "image": "https://domainanda.com/logo.png",
+    "@id": "https://domainanda.com",
+    "url": "https://domainanda.com",
+    "telephone": "+6281155504588",
+    "priceRange": "Rp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Mulawarman (Sebelah Depot 88)",
+      "addressLocality": "Samarinda",
+      "addressRegion": "Kalimantan Timur",
+      "postalCode": "75111",
+      "addressCountry": "ID"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:30",
+        "closes": "19:00"
       }
-
-      .hero {
-        padding-top: 140px;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .hero-badge {
-        left: 0;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .branches-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-bottom {
-        grid-template-columns: 1fr;
-      }
-
-      .map-card {
-        min-height: 420px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .prev-btn { left: -15px; }
-      .next-btn { right: -15px; }
-    }
-
-    @media (max-width: 768px) {
-      .testimonial-card {
-        padding: 40px 25px;
-      }
-      .testimonial-card p {
-        font-size: 1rem;
-      }
-      .testimonial-slide {
-        padding: 10px 5px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .logo img {
-        height: 50px;
-      }
-      
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .carousel-btn {
-        display: none;
-      }
-
-      .about-stats {
-        gap: 24px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        text-align: center;
-      }
-
-      .section {
-        padding: 80px 0;
-      }
-
-      .contact-header {
-        margin-bottom: 44px;
-      }
-
-      .map-footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+    ],
+    "sameAs": [
+      "https://www.instagram.com/zhutreatment",
+      "https://www.instagram.com/zhubrows.houseoftreatment"
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ==================== NAVBAR ==================== -->
   <header class="navbar">
     <div class="container">
       <a href="#" class="logo">
-        <img src="logo.png" alt="Zhu Brows & House of Treatment" />
+        <img src="logo.png" alt="Zhu Brows & House of Treatment Samarinda" loading="lazy" />
       </a>
       
       <nav class="nav-links">
@@ -1063,11 +69,40 @@
         <a href="#gallery">Galeri</a>
         <a href="#contact">Kontak</a>
       </nav>
+      
       <a href="#contact" class="btn btn-primary">Book Now</a>
+
+      <!-- Tombol Hamburger & Close Mobile -->
+      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">
+        <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
   </header>
 
-  <!-- ==================== HERO ==================== -->
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">Tentang</a>
+    <a href="#services" onclick="toggleMenu()">Layanan</a>
+    <a href="menu.html">Menu & Harga</a>
+    <a href="#gallery" onclick="toggleMenu()">Galeri</a>
+    <a href="#contact" onclick="toggleMenu()">Kontak</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top: 20px;" onclick="toggleMenu()">Book Now</a>
+  </div>
+
+  <!-- FLOATING WHATSAPP -->
+  <div class="floating-wa-container">
+    <div class="floating-wa-menu" id="waMenu">
+      <a href="https://wa.me/6281155504588" target="_blank" class="floating-wa-item">
+        Admin
+      </a>
+    </div>
+    <button class="floating-wa-btn" onclick="toggleWaMenu()" aria-label="Hubungi WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+
+  <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -1078,16 +113,13 @@
           dengan beragam pilihan perawatan untuk menemani setiap momen berharga Anda.
         </p>
         <div class="hero-actions">
-          <a href="#services" class="btn btn-primary">Lihat Layanan</a>
-          <a href="#about" class="btn btn-outline">Kenali Kami</a>
+          <a href="https://wa.me/6281227017927" target="_blank" class="btn btn-primary">Konsultasi Gratis</a>
+          <a href="menu.html" class="btn btn-outline">Menu & Harga</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-image-frame">
-          <img
-            src="image02.png"
-            alt="Suasana perawatan di Zhu"
-          />
+          <img src="image02.png" alt="Suasana perawatan di Zhu Samarinda" loading="lazy" />
         </div>
         <div class="hero-badge">
           <strong>Sejak 2017</strong>
@@ -1097,11 +129,11 @@
     </div>
   </section>
 
-  <!-- ==================== ABOUT ==================== -->
+  <!-- ABOUT -->
   <section class="section" id="about">
     <div class="container about-grid">
       <div class="about-image">
-        <img src="image01.png" alt="Tentang ZHU" />
+        <img src="image01.png" alt="Tentang ZHU Samarinda" loading="lazy" />
       </div>
       <div class="about-text">
         <div class="section-header" style="text-align: left; margin: 0 0 28px">
@@ -1132,12 +164,11 @@
             <p>Pilihan Perawatan</p>
           </div>
         </div>
-        
       </div>
     </div>
   </section>
 
-  <!-- ==================== SERVICES ==================== -->
+  <!-- SERVICES -->
   <section class="section services" id="services">
     <div class="container">
       <div class="section-header">
@@ -1149,10 +180,9 @@
       </div>
       
       <div class="services-grid">
-        <!-- Card 1 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product01.png" alt="Hair Treatment" class="service-image" />
+            <img src="product01.png" alt="Hair Treatment" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Hair Treatment</h3>
@@ -1160,10 +190,9 @@
           </div>
         </div>
 
-        <!-- Card 2 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product02.png" alt="Hair Removal Treatment" class="service-image" />
+            <img src="product02.png" alt="Hair Removal Treatment" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Hair Removal Treatment</h3>
@@ -1171,10 +200,9 @@
           </div>
         </div>
 
-        <!-- Card 3 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product03.png" alt="Nail, Foot & Hand" class="service-image" />
+            <img src="product03.png" alt="Nail, Foot & Hand" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Nail, Foot & Hand</h3>
@@ -1182,10 +210,9 @@
           </div>
         </div>
 
-        <!-- Card 4 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product04.png" alt="Balinese Massage" class="service-image" />
+            <img src="product04.png" alt="Balinese Massage" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Balinese Massage</h3>
@@ -1193,10 +220,9 @@
           </div>
         </div>
 
-        <!-- Card 5 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product05.png" alt="Sulam / Embroidery" class="service-image" />
+            <img src="product05.png" alt="Sulam / Embroidery" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Sulam / Embroidery</h3>
@@ -1204,10 +230,9 @@
           </div>
         </div>
 
-        <!-- Card 6 -->
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product06.png" alt="Bridal Package" class="service-image" />
+            <img src="product06.png" alt="Bridal Package" class="service-image" loading="lazy" />
           </div>
           <div class="service-content">
             <h3>Bridal Package</h3>
@@ -1216,10 +241,16 @@
         </div>
       </div>
 
+      <div class="cta-banner">
+        <h3>Masih Bingung Pilih Perawatan?</h3>
+        <p>Konsultasikan kebutuhan kulit dan rambut Anda secara gratis dengan tim ahli kami.</p>
+        <a href="menu.html" class="btn">Lihat Daftar Harga</a>
+      </div>
+
     </div>
   </section>
 
-  <!-- ==================== GALLERY ==================== -->
+  <!-- GALLERY -->
   <section class="section" id="gallery">
     <div class="container">
       <div class="section-header">
@@ -1231,165 +262,120 @@
       </div>
       <div class="gallery-grid">
         <div class="gallery-item">
-	  <img 
-	    src="gallery04.png" 
-	    alt="Nail Art" 
-	  />
+          <img src="gallery04.png" alt="Nail Art" loading="lazy" />
         </div>
         <div class="gallery-item">
-          <img
-            src="gallery02.png"
-            alt="Eyelash"
-          />
+          <img src="gallery02.png" alt="Eyelash" loading="lazy" />
         </div>
         <div class="gallery-item">
-          <img
-            src="gallery03.PNG"
-            alt="Hair Spa"
-          />
+          <img src="gallery03.png" alt="Hair Spa" loading="lazy" />
         </div>
         <div class="gallery-item">
-          <img
-            src="gallery01.jpeg"
-            alt="Styling"
-          />
+          <img src="gallery01.jpeg" alt="Styling" loading="lazy" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TESTIMONIALS (CIRCULAR) ==================== -->
+  <!-- TESTIMONIALS -->
   <section class="section testimonials">
     <div class="container">
       <div class="section-header">
         <div class="overline">Kata Mereka</div>
         <h2>Cerita Pelanggan Kami</h2>
+        <p>Rating 4.9/5 berdasarkan ulasan pelanggan kami.</p>
       </div>
 
       <div class="testimonial-carousel-wrapper">
-        <!-- Tombol Kiri -->
         <button class="carousel-btn prev-btn" onclick="scrollTestimonials(-1)" aria-label="Sebelumnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
 
         <div class="testimonial-track-container">
           <div class="testimonial-track" id="testimonialTrack">
-            
-            <!-- Testimoni 1 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Cuci rambut disini rasa seger dari shamponya tu yg beneran bikin seger🤩 Pelayanannya besttt!!! udh deket jam tutup tapi mbanya tetep ngasih treat terbaik sampe jadi lewat jam tutup baru selesai🥹🫶 @zhutreatment</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">P</div>
-                  <div class="author-info">
-                    <strong>Pu**i Na****a</strong>
-                  </div>
+                  <div class="author-info"><strong>Pu**i Na****a</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 2 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Living my best life👶✨ 10/10 would recommend this place @zhutreatment @tavilia</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">I</div>
-                  <div class="author-info">
-                    <strong>Ic****n</strong>
-                  </div>
+                  <div class="author-info"><strong>Ic****n</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 3 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Bumil lagi treatment waxing & callus di @zhutreatment cabang ke-3 @song_titikjoempa Tempatnya nyaman banget😍 Buka ampe jam 9 malam lo guys Disini juga lengkap banget ada tempat ngopi di Tomoro Coffee, makan di Seleramoe, cuci mobil di Washi Washi👍</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">C</div>
-                  <div class="author-info">
-                    <strong>Cy*********y</strong>
-                  </div>
+                  <div class="author-info"><strong>Cy*********y</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 4 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Me time💆‍♀️ abis selesai di pijet2 mkn pop mie🤤 dimana lagi selain di zhu✨🥰💕💕</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">T</div>
-                  <div class="author-info">
-                    <strong>Ta****a</strong>
-                  </div>
+                  <div class="author-info"><strong>Ta****a</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 5 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Kelihatankan yg mn di sulam dan gak kena sulam😂😂😂 Maap husband🤣 Bukan pamer tapi promosi🤣 Sulam bibir di @zhutreatment @zhubrows.houseoftreatment @tavilia No filter no lipstick... Sulam udah dr 3 bulan lalu and... hasilnya memuaskan👍👍</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">M</div>
-                  <div class="author-info">
-                    <strong>Me******e</strong>
-                  </div>
+                  <div class="author-info"><strong>Me******e</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 6 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Me time dl. Hair spa keratinnya👍 @zhubrows.houseoftreatment @zhutreatment</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">M</div>
-                  <div class="author-info">
-                    <strong>Me***********n</strong>
-                  </div>
+                  <div class="author-info"><strong>Me***********n</strong></div>
                 </div>
               </div>
             </div>
-
-            <!-- Testimoni 7 -->
             <div class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="quote">“</div>
                 <p>Aku rekomen bnget buat kalian yang pulang kerja mampir ke zhu di aws untuk treatment. Kuyy pantengin promonya di @zhubrows.houseoftreatment @zhutreatment</p>
                 <div class="testimonial-author">
                   <div class="author-avatar">K</div>
-                  <div class="author-info">
-                    <strong>Kh******1</strong>
-                  </div>
+                  <div class="author-info"><strong>Kh******1</strong></div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- Tombol Kanan -->
         <button class="carousel-btn next-btn" onclick="scrollTestimonials(1)" aria-label="Selanjutnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
-
     </div>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
+  <!-- CONTACT -->
   <section class="section contact" id="contact">
     <div class="container">
-
-      <!-- Section Header -->
       <div class="contact-header">
         <div class="overline">Kunjungi Kami</div>
         <h2>Temukan Cabang ZHU Terdekat</h2>
@@ -1398,223 +384,180 @@
         </p>
       </div>
 
-      <!-- Branch Cards (Interaktif) -->
       <div class="branches-grid">
-        <!-- Mulawarman -->
-        <div class="branch-card" 
-             onclick="changeMap(this)"
-             data-src="https://maps.google.com/maps?q=-0.5050687,117.1561918&t=&z=16&ie=UTF8&iwloc=&output=embed"
-             data-link="https://www.google.com/maps/place/ZHU+Brows+%26+House+of+Treatment/@-0.5050687,117.1561918,17z/data=!3m1!4b1!4m6!3m5!1s0x2df67f329164248f:0x6c1316edbbddcc9c!8m2!3d-0.5050687!4d117.1561918!16s%2Fg%2F11ff52mgb9">
+        <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.5050687,117.1561918&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/ZHU+Brows+%26+House+of+Treatment/@-0.5050687,117.1561918,17z/data=!3m1!4b1!4m6!3m5!1s0x2df67f329164248f:0x6c1316edbbddcc9c!8m2!3d-0.5050687!4d117.1561918!16s%2Fg%2F11ff52mgb9">
           <div class="branch-icon">📍</div>
           <h3>Mulawarman</h3>
-          <p class="branch-address">
-            Jl. Mulawarman<br />
-            Sebelah Depot 88, Samarinda
-          </p>
-          <span class="branch-hours">
-            <span class="clock">🕘</span> 09.30 – 19.00 WITA
-          </span>
+          <p class="branch-address">Jl. Mulawarman<br />Sebelah Depot 88, Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
           <div class="branch-map-hint">Lihat Peta →</div>
         </div>
 
-        <!-- PM Noor (Default Active) -->
-        <div class="branch-card active" 
-             onclick="changeMap(this)"
-             data-src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed"
-             data-link="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda">
+        <div class="branch-card active" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda">
           <div class="branch-icon">📍</div>
           <h3>PM Noor</h3>
-          <p class="branch-address">
-            Jl. PM Noor<br />
-            Depan Perumahan Bumi Sempaja, Samarinda
-          </p>
-          <span class="branch-hours">
-            <span class="clock">🕘</span> 09.30 – 19.00 WITA
-          </span>
+          <p class="branch-address">Jl. PM Noor<br />Depan Perumahan Bumi Sempaja, Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
           <div class="branch-map-hint">Peta Ditampilkan</div>
         </div>
 
-        <!-- AW Syahranie -->
-        <div class="branch-card" 
-             onclick="changeMap(this)"
-             data-src="https://maps.google.com/maps?q=-0.4530335,117.1402058&t=&z=16&ie=UTF8&iwloc=&output=embed"
-             data-link="https://www.google.com/maps/place/Zhu+Brows+%26+House+of+Treatment/@-0.4530335,117.1402058,17z/data=!3m1!4b1!4m6!3m5!1s0x2df679005715051b:0xe372d5279dbd5fb0!8m2!3d-0.4530335!4d117.1402058!16s%2Fg%2F11zz2h7dlx">
+        <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.4530335,117.1402058&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/Zhu+Brows+%26+House+of+Treatment/@-0.4530335,117.1402058,17z/data=!3m1!4b1!4m6!3m5!1s0x2df679005715051b:0xe372d5279dbd5fb0!8m2!3d-0.4530335!4d117.1402058!16s%2Fg%2F11zz2h7dlx">
           <div class="branch-icon">📍</div>
           <h3>AW Syahranie</h3>
-          <p class="branch-address">
-            SONG Titik Joempa Hub<br />
-            Jl. A. Wahab Syahranie No. 168, Samarinda
-          </p>
-          <span class="branch-hours">
-            <span class="clock">🕘</span> 11.30 – 21.00 WITA
-          </span>
+          <p class="branch-address">SONG Titik Joempa Hub<br />Jl. A. Wahab Syahranie No. 168, Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 11.30 – 21.00 WITA</span>
           <div class="branch-map-hint">Lihat Peta →</div>
         </div>
       </div>
 
-      <!-- Bottom: Contact Actions + Map -->
       <div class="contact-bottom">
-
         <div class="contact-actions">
-
-          <!-- WhatsApp Reservation Card -->
           <div class="wa-card">
             <div class="wa-label">Hubungi Kami</div>
             <h3>Kami Siap Membantu Anda</h3>
-            <p>
-              Temukan informasi seputar treatment dan layanan ZHU melalui WhatsApp. Kami siap membantu Anda memilih perawatan yang sesuai dengan kebutuhan.
-            </p>
-            <a
-              href="https://wa.me/6281227017927"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-wa"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-              +62 812-2701-7927
-            </a>
-          </div>
-
-          <!-- Social Media Card -->
-          <div class="social-card">
-            <h3>Media Sosial</h3>
-            <p>Temukan inspirasi kecantikan, lihat hasil treatment dan karya kami, serta ikuti berbagai promo bulanan dan update terbaru ZHU melalui Instagram dan TikTok.</p>
-            <div class="social-links">
-              <!-- IG 1 -->
-              <a href="https://www.instagram.com/zhutreatment?dlrf=amRrNGQxaWE0dXJh&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                </svg>
-                <span>@zhutreatment</span>
-              </a>
-              <!-- IG 2 -->
-              <a href="https://www.instagram.com/zhubrows.houseoftreatment?srtk=dnU5aW54bGNnaWpw&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                </svg>
-                <span>@zhubrows.houseoftreatment</span>
-              </a>
-              <!-- TikTok 1 -->
-              <a href="https://www.tiktok.com/@zhutreatment?_r=1&_t=ZS-9AqPQA1OSV5" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                </svg>
-                <span>@zhutreatment</span>
-              </a>
-              <!-- TikTok 2 -->
-              <a href="https://www.tiktok.com/@zhubrowstreatmentsmd?_r=1&_t=ZS-9AqPgmN4230" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                </svg>
-                <span>@zhubrowstreatmentsmd</span>
+            <p>Temukan informasi seputar treatment dan layanan ZHU melalui WhatsApp. Pilih admin yang tersedia.</p>
+            
+            <div class="wa-buttons-group">
+              <a href="https://wa.me/6281155504588" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Admin : +62 811-5550-4588
               </a>
             </div>
           </div>
 
-        </div>
-
-        <!-- Map Card -->
-        <div class="map-card">
-          <iframe
-            id="mainMap"
-            src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Lokasi Zhu House of Treatment Samarinda"
-            allowfullscreen=""
-          ></iframe>
-          <div class="map-footer">
-            <span class="map-label">Zhu House of Treatment · Samarinda</span>
-            <a
-              id="mapLink"
-              href="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Buka di Google Maps →
-            </a>
+          <div class="social-card">
+            <h3>Media Sosial</h3>
+            <p>Temukan inspirasi kecantikan, lihat hasil treatment dan karya kami, serta ikuti berbagai promo bulanan dan update terbaru ZHU melalui Instagram dan TikTok.</p>
+            <div class="social-links">
+              <a href="https://www.instagram.com/zhutreatment?dlrf=amRrNGQxaWE0dXJh&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>@zhutreatment</span>
+              </a>
+              <a href="https://www.instagram.com/zhubrows.houseoftreatment?srtk=dnU5aW54bGNnaWpw&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>@zhubrows.houseoftreatment</span>
+              </a>
+              <a href="https://www.tiktok.com/@zhutreatment?_r=1&_t=ZS-9AqPQA1OSV5" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>@zhutreatment</span>
+              </a>
+              <a href="https://www.tiktok.com/@zhubrowstreatmentsmd?_r=1&_t=ZS-9AqPgmN4230" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>@zhubrowstreatmentsmd</span>
+              </a>
+            </div>
           </div>
         </div>
 
+        <div class="map-card">
+          <iframe id="mainMap" src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Zhu House of Treatment Samarinda" allowfullscreen=""></iframe>
+          <div class="map-footer">
+            <span class="map-label">Zhu House of Treatment · Samarinda</span>
+            <a id="mapLink" href="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda" target="_blank" rel="noopener noreferrer">Buka di Google Maps →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-logo">
-        <img src="logo.png" alt="Zhu Brows & House of Treatment" />
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Zhu Brows & House of Treatment" loading="lazy" />
+          <p>
+            ZHU Brows & House of Treatment adalah destinasi <strong>salon kecantikan di Samarinda</strong> yang menyediakan layanan <strong>sulam alis, perawatan wajah, hair spa, balinese massage,</strong> hingga <strong>makeup pengantin (bridal)</strong>. Kami berkomitmen memberikan pelayanan terbaik untuk kenyamanan dan kecantikan Anda.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Tautan Cepat</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#about">Tentang Kami</a></li>
+            <li><a href="index.html#services">Layanan & Treatment</a></li>
+            <li><a href="menu.html">Menu & Daftar Harga</a></li>
+            <li><a href="index.html#gallery">Galeri Hasil Perawatan</a></li>
+            <li><a href="index.html#contact">Lokasi Cabang</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Hubungi Kami</h4>
+          <ul class="footer-links-list">
+            <li><strong>Cabang Mulawarman:</strong><br>Jl. Mulawarman (Sebelah Depot 88), Samarinda</li>
+            <li><strong>Cabang PM Noor:</strong><br>Jl. PM Noor, Depan Perumahan Bumi Sempaja, Samarinda</li>
+            <li><strong>Cabang AW Syahranie:</strong><br>SONG Titik Joempa Hub, Jl. A. Wahab Syahranie No. 168, Samarinda</li>
+          </ul>
+        </div>
       </div>
-      <p>© 2026 Zhu Brows & House of Treatment. All rights reserved.</p>
-      <p style="margin-top: 8px; font-size: 0.75rem; opacity: 0.5;">Designed with care.</p>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Zhu Brows & House of Treatment. All rights reserved. Designed with care.</p>
+      </div>
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // --- LOGIKA CAROUSEL TESTIMONI SIRKULAR ---
+    function toggleMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconHamburger = document.querySelector('.icon-hamburger');
+      const iconClose = document.querySelector('.icon-close');
+      
+      mobileMenu.classList.toggle('active');
+      
+      if (mobileMenu.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+        iconHamburger.style.display = 'none';
+        iconClose.style.display = 'block';
+      } else {
+        document.body.style.overflow = 'auto';
+        iconHamburger.style.display = 'block';
+        iconClose.style.display = 'none';
+      }
+    }
+
+    function toggleWaMenu() {
+      const waMenu = document.getElementById('waMenu');
+      waMenu.classList.toggle('active');
+    }
+
     let currentTestimonial = 0;
     const totalTestimonials = document.querySelectorAll('.testimonial-slide').length;
     const track = document.getElementById('testimonialTrack');
 
     function scrollTestimonials(direction) {
       currentTestimonial += direction;
-      
-      if (currentTestimonial < 0) {
-        currentTestimonial = totalTestimonials - 1; 
-      } else if (currentTestimonial >= totalTestimonials) {
-        currentTestimonial = 0; 
-      }
-      
+      if (currentTestimonial < 0) currentTestimonial = totalTestimonials - 1; 
+      else if (currentTestimonial >= totalTestimonials) currentTestimonial = 0; 
       track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
     }
 
-    // Dukungan Swipe
     let touchStartX = 0;
     let touchEndX = 0;
 
-    track.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, {passive: true});
-
-    track.addEventListener('touchend', e => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, {passive: true});
+    track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+    track.addEventListener('touchend', e => { touchEndX = e.changedTouches[0].screenX; handleSwipe(); }, {passive: true});
 
     function handleSwipe() {
       const swipeThreshold = 40;
-      
-      if (touchEndX < touchStartX - swipeThreshold) {
-        scrollTestimonials(1);
-      }
-      if (touchEndX > touchStartX + swipeThreshold) {
-        scrollTestimonials(-1);
-      }
+      if (touchEndX < touchStartX - swipeThreshold) scrollTestimonials(1);
+      if (touchEndX > touchStartX + swipeThreshold) scrollTestimonials(-1);
     }
 
-    // --- LOGIKA INTERAKSI PETA CABANG ---
     function changeMap(card) {
-      const allCards = document.querySelectorAll('.branch-card');
-      allCards.forEach(c => {
+      document.querySelectorAll('.branch-card').forEach(c => {
         c.classList.remove('active');
         const hint = c.querySelector('.branch-map-hint');
         if(hint) hint.innerHTML = 'Lihat Peta →';
       });
 
       card.classList.add('active');
-      
       const activeHint = card.querySelector('.branch-map-hint');
       if(activeHint) activeHint.innerHTML = 'Peta Ditampilkan';
 
-      const newSrc = card.getAttribute('data-src');
-      const newLink = card.getAttribute('data-link');
-
-      document.getElementById('mainMap').src = newSrc;
-      document.getElementById('mapLink').href = newLink;
+      document.getElementById('mainMap').src = card.getAttribute('data-src');
+      document.getElementById('mapLink').href = card.getAttribute('data-link');
     }
   </script>
 
