@@ -15,12 +15,21 @@
   <meta property="og:image" content="logo.webp" />
   <meta property="og:type" content="website" />
 
+  <!-- 1. PRELOAD GAMBAR HERO (Memperbaiki LCP 8.3s) -->
+  <link rel="preload" as="image" href="image02.webp" fetchpriority="high">
+
+  <!-- 2. OPTIMASI FONT (Hanya muat yang dipakai) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Hapus ketebalan 300 (light) dan 500 (medium) karena tidak terlalu dipakai, sisakan 400, 600, dan Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   
-  <!-- SCHEMA MARKUP LOCAL BUSINESS (UPDATED) -->
+  <!-- 3. OPTIMASI CSS (Mencegah render blocking) -->
+  <!-- Memuat CSS secara asynchronous (non-blocking) -->
+  <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+  
+  <!-- SCHEMA MARKUP LOCAL BUSINESS -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,20 +68,20 @@
   <header class="navbar">
     <div class="container">
       <a href="#" class="logo">
-        <img src="logo.webp" alt="Zhu Brows & House of Treatment Samarinda" loading="lazy" />
+        <!-- Navbar Logo -->
+        <img src="logo.webp" alt="Zhu Brows & House of Treatment Samarinda" loading="eager" />
       </a>
       
       <nav class="nav-links">
         <a href="#about">Tentang</a>
         <a href="#services">Layanan</a>
-        <a href="menu.html">Menu & Harga</a>
+        <a href="katalog.html">Katalog & Harga</a>
         <a href="#gallery">Galeri</a>
         <a href="#contact">Kontak</a>
       </nav>
       
       <a href="#contact" class="btn btn-primary">Book Now</a>
 
-      <!-- Tombol Hamburger & Close Mobile -->
       <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">
         <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -84,7 +93,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about" onclick="toggleMenu()">Tentang</a>
     <a href="#services" onclick="toggleMenu()">Layanan</a>
-    <a href="menu.html">Menu & Harga</a>
+    <a href="katalog.html">Katalog & Harga</a>
     <a href="#gallery" onclick="toggleMenu()">Galeri</a>
     <a href="#contact" onclick="toggleMenu()">Kontak</a>
     <a href="#contact" class="btn btn-primary" style="margin-top: 20px;" onclick="toggleMenu()">Book Now</a>
@@ -114,12 +123,13 @@
         </p>
         <div class="hero-actions">
           <a href="https://wa.me/6281155504588" target="_blank" class="btn btn-primary">Konsultasi Gratis</a>
-          <a href="menu.html" class="btn btn-outline">Menu & Harga</a>
+          <a href="katalog.html" class="btn btn-outline">Katalog & Harga</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-image-frame">
-          <img src="image02.webp" alt="Suasana perawatan di Zhu Samarinda" loading="lazy" />
+          <!-- HERO IMAGE: Eager Load & High Priority -->
+          <img src="image02.webp" alt="Suasana perawatan di Zhu Samarinda" loading="eager" fetchpriority="high" />
         </div>
         <div class="hero-badge">
           <strong>Sejak 2017</strong>
@@ -133,7 +143,7 @@
   <section class="section" id="about">
     <div class="container about-grid">
       <div class="about-image">
-        <img src="image01.webp" alt="Tentang ZHU Samarinda" loading="lazy" />
+        <img src="image01.webp" alt="Tentang ZHU Samarinda" loading="lazy" decoding="async" />
       </div>
       <div class="about-text">
         <div class="section-header" style="text-align: left; margin: 0 0 28px">
@@ -144,7 +154,7 @@
           Sejak 2017, ZHU Brows & House of Treatment hadir sebagai destinasi kecantikan dan perawatan diri di Samarinda.
         </p>
         <p>
-          Kami menghadirkan beragam layanan perawatan kecantikan, relaksasi tubuh, sulam, hingga bridal dalam satu tempat, untuk menemani setiap kebutuhan perawatan diri dan momen istimewa Anda.
+          Kami menghadirkan beragam layanan perawatan kecantikan, relaksasi tubuh, sulam, hingga makeup & hairdo dalam satu tempat, untuk menemani setiap kebutuhan perawatan diri dan momen istimewa Anda.
         </p>
         <p>
           Kami percaya bahwa merawat diri bukan sekadar tentang penampilan, tetapi juga tentang meluangkan waktu untuk diri sendiri dan menikmati setiap prosesnya.
@@ -182,7 +192,7 @@
       <div class="services-grid">
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product01.webp" alt="Hair Treatment" class="service-image" loading="lazy" />
+            <img src="product01.webp" alt="Hair Treatment" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
             <h3>Hair Treatment</h3>
@@ -192,7 +202,7 @@
 
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product02.webp" alt="Hair Removal Treatment" class="service-image" loading="lazy" />
+            <img src="product02.webp" alt="Hair Removal Treatment" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
             <h3>Hair Removal Treatment</h3>
@@ -202,7 +212,7 @@
 
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product03.webp" alt="Nail, Foot & Hand" class="service-image" loading="lazy" />
+            <img src="product03.webp" alt="Nail, Foot & Hand" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
             <h3>Nail, Foot & Hand</h3>
@@ -212,7 +222,7 @@
 
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product04.webp" alt="Balinese Massage" class="service-image" loading="lazy" />
+            <img src="product04.webp" alt="Balinese Massage" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
             <h3>Balinese Massage</h3>
@@ -222,7 +232,7 @@
 
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product05.webp" alt="Sulam / Embroidery" class="service-image" loading="lazy" />
+            <img src="product05.webp" alt="Sulam / Embroidery" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
             <h3>Sulam / Embroidery</h3>
@@ -232,19 +242,19 @@
 
         <div class="service-card">
           <div class="service-image-wrapper">
-            <img src="product06.webp" alt="Bridal Package" class="service-image" loading="lazy" />
+            <img src="product06.webp" alt="Makeup & Hairdo" class="service-image" loading="lazy" decoding="async" />
           </div>
           <div class="service-content">
-            <h3>Bridal Package</h3>
-            <p>Makeup, hairdo, dan pilihan gaun untuk melengkapi penampilan Anda di hari istimewa.</p>
+            <h3>Makeup & Hairdo</h3>
+            <p>Makeup dan hairdo yang disesuaikan dengan karakter dan kebutuhan Anda di setiap hari istimewa.</p>
           </div>
         </div>
       </div>
 
       <div class="cta-banner">
-        <h3>Masih Bingung Pilih Perawatan?</h3>
-        <p>Konsultasikan kebutuhan kulit dan rambut Anda secara gratis dengan tim ahli kami.</p>
-        <a href="menu.html" class="btn">Lihat Daftar Harga</a>
+        <h3>Butuh Bantuan Memilih Perawatan?</h3>
+        <p>Konsultasikan kebutuhan kecantikan dan perawatan Anda bersama tim admin kami melalui WhatsApp. Kami siap membantu memberikan informasi mengenai layanan yang sesuai dengan kebutuhan Anda.</p>
+        <a href="katalog.html" class="btn">Lihat Katalog & Harga</a>
       </div>
 
     </div>
@@ -262,16 +272,16 @@
       </div>
       <div class="gallery-grid">
         <div class="gallery-item">
-          <img src="gallery04.webp" alt="Styling" loading="lazy" />
+          <img src="gallery04.webp" alt="Styling" loading="lazy" decoding="async" />
         </div>
         <div class="gallery-item">
-          <img src="gallery02.webp" alt="Eyelash" loading="lazy" />
+          <img src="gallery02.webp" alt="Eyelash" loading="lazy" decoding="async" />
         </div>
         <div class="gallery-item">
-          <img src="gallery03.webp" alt="Hair Spa" loading="lazy" />
+          <img src="gallery03.webp" alt="Hair Spa" loading="lazy" decoding="async" />
         </div>
         <div class="gallery-item">
-          <img src="gallery01.webp" alt="Nail Art" loading="lazy" />
+          <img src="gallery01.webp" alt="Nail Art" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -386,9 +396,10 @@
 
       <div class="branches-grid">
         <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.5050687,117.1561918&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/ZHU+Brows+%26+House+of+Treatment/@-0.5050687,117.1561918,17z/data=!3m1!4b1!4m6!3m5!1s0x2df67f329164248f:0x6c1316edbbddcc9c!8m2!3d-0.5050687!4d117.1561918!16s%2Fg%2F11ff52mgb9">
+
           <div class="branch-icon">📍</div>
           <h3>Mulawarman</h3>
-          <p class="branch-address">Jl. Mulawarman<br />Sebelah Depot 88, Samarinda</p>
+          <p class="branch-address">Jl. Mulawarman (Sebelah Depot 88), Samarinda</p>
           <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
           <div class="branch-map-hint">Lihat Peta →</div>
         </div>
@@ -396,7 +407,7 @@
         <div class="branch-card active" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda">
           <div class="branch-icon">📍</div>
           <h3>PM Noor</h3>
-          <p class="branch-address">Jl. PM Noor<br />Depan Perumahan Bumi Sempaja, Samarinda</p>
+          <p class="branch-address">Jl. PM Noor (Depan Perumahan Bumi Sempaja), Samarinda</p>
           <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
           <div class="branch-map-hint">Peta Ditampilkan</div>
         </div>
@@ -404,7 +415,7 @@
         <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.4530335,117.1402058&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/Zhu+Brows+%26+House+of+Treatment/@-0.4530335,117.1402058,17z/data=!3m1!4b1!4m6!3m5!1s0x2df679005715051b:0xe372d5279dbd5fb0!8m2!3d-0.4530335!4d117.1402058!16s%2Fg%2F11zz2h7dlx">
           <div class="branch-icon">📍</div>
           <h3>AW Syahranie</h3>
-          <p class="branch-address">SONG Titik Joempa Hub<br />Jl. A. Wahab Syahranie No. 168, Samarinda</p>
+          <p class="branch-address">Jl. A. Wahab Syahranie (dalam kawasan SONG Titik Joempa), Samarinda</p>
           <span class="branch-hours"><span class="clock">🕘</span> 11.30 – 21.00 WITA</span>
           <div class="branch-map-hint">Lihat Peta →</div>
         </div>
@@ -465,9 +476,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="logo.webp" alt="Zhu Brows & House of Treatment" loading="lazy" />
+          <img src="logo.webp" alt="Zhu Brows & House of Treatment" loading="lazy" decoding="async" />
           <p>
-            ZHU Brows & House of Treatment adalah destinasi <strong>salon kecantikan di Samarinda</strong> yang menyediakan layanan <strong>sulam alis, perawatan wajah, hair spa, balinese massage,</strong> hingga <strong>makeup pengantin (bridal)</strong>. Kami berkomitmen memberikan pelayanan terbaik untuk kenyamanan dan kecantikan Anda.
+            ZHU Brows & House of Treatment adalah destinasi <strong>salon kecantikan di Samarinda</strong> yang menyediakan layanan <strong>sulam alis, perawatan wajah, hair spa, balinese massage,</strong> hingga <strong>makeup & hairdo</strong>. Kami berkomitmen memberikan pelayanan terbaik untuk kenyamanan dan kecantikan Anda.
           </p>
         </div>
 
@@ -476,7 +487,7 @@
           <ul class="footer-links-list">
             <li><a href="index.html#about">Tentang Kami</a></li>
             <li><a href="index.html#services">Layanan & Treatment</a></li>
-            <li><a href="menu.html">Menu & Daftar Harga</a></li>
+            <li><a href="katalog.html">Katalog & Daftar Harga</a></li>
             <li><a href="index.html#gallery">Galeri Hasil Perawatan</a></li>
             <li><a href="index.html#contact">Lokasi Cabang</a></li>
           </ul>
@@ -486,8 +497,8 @@
           <h4 class="footer-title">Hubungi Kami</h4>
           <ul class="footer-links-list">
             <li><strong>Cabang Mulawarman:</strong><br>Jl. Mulawarman (Sebelah Depot 88), Samarinda</li>
-            <li><strong>Cabang PM Noor:</strong><br>Jl. PM Noor, Depan Perumahan Bumi Sempaja, Samarinda</li>
-            <li><strong>Cabang AW Syahranie:</strong><br>SONG Titik Joempa Hub, Jl. A. Wahab Syahranie No. 168, Samarinda</li>
+            <li><strong>Cabang PM Noor:</strong><br>Jl. PM Noor (Depan Perumahan Bumi Sempaja), Samarinda</li>
+            <li><strong>Cabang AW Syahranie:</strong><br>Jl. A. Wahab Syahranie (Dalam Kawasan SONG Titik Joempa), Samarinda</li>
           </ul>
         </div>
       </div>
