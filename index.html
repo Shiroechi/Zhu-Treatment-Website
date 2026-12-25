@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhu Brows & House of Treatment | Salon & Kecantikan Samarinda</title>
+  
+  <meta name="description" content="Zhu Brows & House of Treatment adalah destinasi kecantikan di Samarinda. Melayani Sulam Alis, Hair Spa, Facial, Balinese Massage, dan Bridal. Tersedia 3 cabang.">
+  <meta name="keywords" content="salon samarinda, sulam alis samarinda, perawatan wajah samarinda, hair spa, bridal makeup, zhu treatment">
+  
+  <link rel="icon" type="image/webp" href="logo.webp" />
+  
+  <meta property="og:title" content="Zhu Brows & House of Treatment" />
+  <meta property="og:description" content="Rawat Diri, Rayakan Dirimu. Layanan perawatan wajah, rambut, dan tubuh di Samarinda." />
+  <meta property="og:image" content="logo.webp" />
+  <meta property="og:type" content="website" />
+
+  <!-- 1. PRELOAD GAMBAR HERO (Memperbaiki LCP 8.3s) -->
+  <link rel="preload" as="image" href="image02.webp" fetchpriority="high">
+
+  <!-- 2. OPTIMASI FONT (Hanya muat yang dipakai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Hapus ketebalan 300 (light) dan 500 (medium) karena tidak terlalu dipakai, sisakan 400, 600, dan Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  
+  <!-- 3. OPTIMASI CSS (Mencegah render blocking) -->
+  <!-- Memuat CSS secara asynchronous (non-blocking) -->
+  <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+  
+  <!-- SCHEMA MARKUP LOCAL BUSINESS -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    "name": "Zhu Brows & House of Treatment",
+    "image": "https://zhutreatment.com/logo.webp",
+    "@id": "https://zhutreatment.com",
+    "url": "https://zhutreatment.com",
+    "telephone": "+6281155504588",
+    "priceRange": "Rp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Mulawarman (Sebelah Depot 88)",
+      "addressLocality": "Samarinda",
+      "addressRegion": "Kalimantan Timur",
+      "postalCode": "75111",
+      "addressCountry": "ID"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:30",
+        "closes": "19:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/zhutreatment",
+      "https://www.instagram.com/zhubrows.houseoftreatment"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <!-- Navbar Logo -->
+        <img src="logo.webp" alt="Zhu Brows & House of Treatment Samarinda" loading="eager" />
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#about">Tentang</a>
+        <a href="#services">Layanan</a>
+        <a href="katalog.html">Katalog & Harga</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+      
+      <a href="#contact" class="btn btn-primary">Book Now</a>
+
+      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">
+        <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">Tentang</a>
+    <a href="#services" onclick="toggleMenu()">Layanan</a>
+    <a href="katalog.html">Katalog & Harga</a>
+    <a href="#gallery" onclick="toggleMenu()">Galeri</a>
+    <a href="#contact" onclick="toggleMenu()">Kontak</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top: 20px;" onclick="toggleMenu()">Book Now</a>
+  </div>
+
+  <!-- FLOATING WHATSAPP -->
+  <div class="floating-wa-container">
+    <div class="floating-wa-menu" id="waMenu">
+      <a href="https://wa.me/6281155504588" target="_blank" class="floating-wa-item">
+        Admin
+      </a>
+    </div>
+    <button class="floating-wa-btn" onclick="toggleWaMenu()" aria-label="Hubungi WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">A MOMENT JUST FOR YOU</span>
+        <h1>Nikmati Waktu,<br /><em>Rawat Dirimu.</em></h1>
+        <p>
+          Temukan pengalaman kecantikan dan relaksasi dalam suasana yang nyaman, 
+          dengan beragam pilihan perawatan untuk menemani setiap momen berharga Anda.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/6281155504588" target="_blank" class="btn btn-primary">Konsultasi Gratis</a>
+          <a href="katalog.html" class="btn btn-outline">Katalog & Harga</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <!-- HERO IMAGE: Eager Load & High Priority -->
+          <img src="image02.webp" alt="Suasana perawatan di Zhu Samarinda" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hero-badge">
+          <strong>Sejak 2017</strong>
+          Dipercaya melayani ribuan customer
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="image01.webp" alt="Tentang ZHU Samarinda" loading="lazy" decoding="async" />
+      </div>
+      <div class="about-text">
+        <div class="section-header" style="text-align: left; margin: 0 0 28px">
+          <div class="overline">Tentang ZHU</div>
+          <h2>Your Beauty, Your Reward.</h2>
+        </div>
+        <p>
+          Sejak 2017, ZHU Brows & House of Treatment hadir sebagai destinasi kecantikan dan perawatan diri di Samarinda.
+        </p>
+        <p>
+          Kami menghadirkan beragam layanan perawatan kecantikan, relaksasi tubuh, sulam, hingga makeup & hairdo dalam satu tempat, untuk menemani setiap kebutuhan perawatan diri dan momen istimewa Anda.
+        </p>
+        <p>
+          Kami percaya bahwa merawat diri bukan sekadar tentang penampilan, tetapi juga tentang meluangkan waktu untuk diri sendiri dan menikmati setiap prosesnya.
+        </p>
+        
+        <div class="about-stats">
+          <div class="stat">
+            <h3>9+</h3>
+            <p>Tahun Pengalaman</p>
+          </div>
+          <div class="stat">
+            <h3>3+</h3>
+            <p>Cabang</p>
+          </div>
+          <div class="stat">
+            <h3>50+</h3>
+            <p>Pilihan Perawatan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline">Layanan Kami</div>
+        <h2>Saatnya Memanjakan Diri</h2>
+        <p>
+          Nikmati beragam perawatan kecantikan dan relaksasi yang dirancang untuk Anda yang berharga agar merasa lebih terawat, nyaman, dan percaya diri.
+        </p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product01.webp" alt="Hair Treatment" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Hair Treatment</h3>
+            <p>Perawatan rambut dan kulit kepala untuk menjaga kelembapan, kelembutan, serta tampilan rambut yang sehat dan terawat.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product02.webp" alt="Hair Removal Treatment" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Hair Removal Treatment</h3>
+            <p>Pilihan waxing dan IPL untuk membantu menghilangkan bulu serta menjaga kulit terasa lebih halus dan terawat.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product03.webp" alt="Nail, Foot & Hand" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Nail, Foot & Hand</h3>
+            <p>Manicure, pedicure, nail art, serta perawatan tangan dan kaki untuk tampilan yang rapi, bersih, dan terawat.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product04.webp" alt="Balinese Massage" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Balinese Massage</h3>
+            <p>Pijat tradisional Bali dan body scrub untuk membantu meredakan ketegangan serta menikmati waktu relaksasi.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product05.webp" alt="Sulam / Embroidery" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Sulam / Embroidery</h3>
+            <p>Sulam alis, bibir, dan eyeliner untuk mempertegas fitur wajah dengan hasil yang disesuaikan dengan preferensi Anda.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-image-wrapper">
+            <img src="product06.webp" alt="Makeup & Hairdo" class="service-image" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-content">
+            <h3>Makeup & Hairdo</h3>
+            <p>Makeup dan hairdo yang disesuaikan dengan karakter dan kebutuhan Anda di setiap hari istimewa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <h3>Butuh Bantuan Memilih Perawatan?</h3>
+        <p>Konsultasikan kebutuhan kecantikan dan perawatan Anda bersama tim admin kami melalui WhatsApp. Kami siap membantu memberikan informasi mengenai layanan yang sesuai dengan kebutuhan Anda.</p>
+        <a href="katalog.html" class="btn">Lihat Katalog & Harga</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline">Galeri</div>
+        <h2>Momen di ZHU Brows & House of Treatment</h2>
+        <p>
+          Intip momen istimewa, suasana perawatan, dan hasil karya kami dalam menghadirkan pengalaman kecantikan dan relaksasi di ZHU.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="gallery04.webp" alt="Styling" loading="lazy" decoding="async" />
+        </div>
+        <div class="gallery-item">
+          <img src="gallery02.webp" alt="Eyelash" loading="lazy" decoding="async" />
+        </div>
+        <div class="gallery-item">
+          <img src="gallery03.webp" alt="Hair Spa" loading="lazy" decoding="async" />
+        </div>
+        <div class="gallery-item">
+          <img src="gallery01.webp" alt="Nail Art" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline">Kata Mereka</div>
+        <h2>Cerita Pelanggan Kami</h2>
+        <p>Rating 4.9/5 berdasarkan ulasan pelanggan kami.</p>
+      </div>
+
+      <div class="testimonial-carousel-wrapper">
+        <button class="carousel-btn prev-btn" onclick="scrollTestimonials(-1)" aria-label="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="testimonial-track-container">
+          <div class="testimonial-track" id="testimonialTrack">
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Cuci rambut disini rasa seger dari shamponya tu yg beneran bikin seger🤩 Pelayanannya besttt!!! udh deket jam tutup tapi mbanya tetep ngasih treat terbaik sampe jadi lewat jam tutup baru selesai🥹🫶 @zhutreatment</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">P</div>
+                  <div class="author-info"><strong>Pu**i Na****a</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Living my best life👶✨ 10/10 would recommend this place @zhutreatment @tavilia</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">I</div>
+                  <div class="author-info"><strong>Ic****n</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Bumil lagi treatment waxing & callus di @zhutreatment cabang ke-3 @song_titikjoempa Tempatnya nyaman banget😍 Buka ampe jam 9 malam lo guys Disini juga lengkap banget ada tempat ngopi di Tomoro Coffee, makan di Seleramoe, cuci mobil di Washi Washi👍</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">C</div>
+                  <div class="author-info"><strong>Cy*********y</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Me time💆‍♀️ abis selesai di pijet2 mkn pop mie🤤 dimana lagi selain di zhu✨🥰💕💕</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">T</div>
+                  <div class="author-info"><strong>Ta****a</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Kelihatankan yg mn di sulam dan gak kena sulam😂😂😂 Maap husband🤣 Bukan pamer tapi promosi🤣 Sulam bibir di @zhutreatment @zhubrows.houseoftreatment @tavilia No filter no lipstick... Sulam udah dr 3 bulan lalu and... hasilnya memuaskan👍👍</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">M</div>
+                  <div class="author-info"><strong>Me******e</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Me time dl. Hair spa keratinnya👍 @zhubrows.houseoftreatment @zhutreatment</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">M</div>
+                  <div class="author-info"><strong>Me***********n</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="quote">“</div>
+                <p>Aku rekomen bnget buat kalian yang pulang kerja mampir ke zhu di aws untuk treatment. Kuyy pantengin promonya di @zhubrows.houseoftreatment @zhutreatment</p>
+                <div class="testimonial-author">
+                  <div class="author-avatar">K</div>
+                  <div class="author-info"><strong>Kh******1</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next-btn" onclick="scrollTestimonials(1)" aria-label="Selanjutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-header">
+        <div class="overline">Kunjungi Kami</div>
+        <h2>Temukan Cabang ZHU Terdekat</h2>
+        <p>
+          Hadir di tiga lokasi di Samarinda, ZHU siap menemani waktu perawatan dan relaksasi Anda. Temukan cabang terdekat dan kunjungi kami untuk menikmati beragam layanan kecantikan sesuai kebutuhan Anda.
+        </p>
+      </div>
+
+      <div class="branches-grid">
+        <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.5050687,117.1561918&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/ZHU+Brows+%26+House+of+Treatment/@-0.5050687,117.1561918,17z/data=!3m1!4b1!4m6!3m5!1s0x2df67f329164248f:0x6c1316edbbddcc9c!8m2!3d-0.5050687!4d117.1561918!16s%2Fg%2F11ff52mgb9">
+
+          <div class="branch-icon">📍</div>
+          <h3>Mulawarman</h3>
+          <p class="branch-address">Jl. Mulawarman (Sebelah Depot 88), Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
+          <div class="branch-map-hint">Lihat Peta →</div>
+        </div>
+
+        <div class="branch-card active" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda">
+          <div class="branch-icon">📍</div>
+          <h3>PM Noor</h3>
+          <p class="branch-address">Jl. PM Noor (Depan Perumahan Bumi Sempaja), Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 09.30 – 19.00 WITA</span>
+          <div class="branch-map-hint">Peta Ditampilkan</div>
+        </div>
+
+        <div class="branch-card" onclick="changeMap(this)" data-src="https://maps.google.com/maps?q=-0.4530335,117.1402058&t=&z=16&ie=UTF8&iwloc=&output=embed" data-link="https://www.google.com/maps/place/Zhu+Brows+%26+House+of+Treatment/@-0.4530335,117.1402058,17z/data=!3m1!4b1!4m6!3m5!1s0x2df679005715051b:0xe372d5279dbd5fb0!8m2!3d-0.4530335!4d117.1402058!16s%2Fg%2F11zz2h7dlx">
+          <div class="branch-icon">📍</div>
+          <h3>AW Syahranie</h3>
+          <p class="branch-address">Jl. A. Wahab Syahranie (dalam kawasan SONG Titik Joempa), Samarinda</p>
+          <span class="branch-hours"><span class="clock">🕘</span> 11.30 – 21.00 WITA</span>
+          <div class="branch-map-hint">Lihat Peta →</div>
+        </div>
+      </div>
+
+      <div class="contact-bottom">
+        <div class="contact-actions">
+          <div class="wa-card">
+            <div class="wa-label">Hubungi Kami</div>
+            <h3>Kami Siap Membantu Anda</h3>
+            <p>Temukan informasi seputar treatment dan layanan ZHU melalui WhatsApp. Pilih admin yang tersedia.</p>
+            
+            <div class="wa-buttons-group">
+              <a href="https://wa.me/6281155504588" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Admin : +62 811-5550-4588
+              </a>
+            </div>
+          </div>
+
+          <div class="social-card">
+            <h3>Media Sosial</h3>
+            <p>Temukan inspirasi kecantikan, lihat hasil treatment dan karya kami, serta ikuti berbagai promo bulanan dan update terbaru ZHU melalui Instagram dan TikTok.</p>
+            <div class="social-links">
+              <a href="https://www.instagram.com/zhutreatment?dlrf=amRrNGQxaWE0dXJh&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>@zhutreatment</span>
+              </a>
+              <a href="https://www.instagram.com/zhubrows.houseoftreatment?srtk=dnU5aW54bGNnaWpw&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>@zhubrows.houseoftreatment</span>
+              </a>
+              <a href="https://www.tiktok.com/@zhutreatment?_r=1&_t=ZS-9AqPQA1OSV5" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>@zhutreatment</span>
+              </a>
+              <a href="https://www.tiktok.com/@zhubrowstreatmentsmd?_r=1&_t=ZS-9AqPgmN4230" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>@zhubrowstreatmentsmd</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe id="mainMap" src="https://maps.google.com/maps?q=Zhu+House+of+Treatment+PM+Noor+Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Zhu House of Treatment Samarinda" allowfullscreen=""></iframe>
+          <div class="map-footer">
+            <span class="map-label">Zhu House of Treatment · Samarinda</span>
+            <a id="mapLink" href="https://www.google.com/maps/search/Zhu+House+of+Treatment+PM+Noor+Samarinda" target="_blank" rel="noopener noreferrer">Buka di Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.webp" alt="Zhu Brows & House of Treatment" loading="lazy" decoding="async" />
+          <p>
+            ZHU Brows & House of Treatment adalah destinasi <strong>salon kecantikan di Samarinda</strong> yang menyediakan layanan <strong>sulam alis, perawatan wajah, hair spa, balinese massage,</strong> hingga <strong>makeup & hairdo</strong>. Kami berkomitmen memberikan pelayanan terbaik untuk kenyamanan dan kecantikan Anda.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Tautan Cepat</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#about">Tentang Kami</a></li>
+            <li><a href="index.html#services">Layanan & Treatment</a></li>
+            <li><a href="katalog.html">Katalog & Daftar Harga</a></li>
+            <li><a href="index.html#gallery">Galeri Hasil Perawatan</a></li>
+            <li><a href="index.html#contact">Lokasi Cabang</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Hubungi Kami</h4>
+          <ul class="footer-links-list">
+            <li><strong>Cabang Mulawarman:</strong><br>Jl. Mulawarman (Sebelah Depot 88), Samarinda</li>
+            <li><strong>Cabang PM Noor:</strong><br>Jl. PM Noor (Depan Perumahan Bumi Sempaja), Samarinda</li>
+            <li><strong>Cabang AW Syahranie:</strong><br>Jl. A. Wahab Syahranie (Dalam Kawasan SONG Titik Joempa), Samarinda</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Zhu Brows & House of Treatment. All rights reserved. Designed with care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconHamburger = document.querySelector('.icon-hamburger');
+      const iconClose = document.querySelector('.icon-close');
+      
+      mobileMenu.classList.toggle('active');
+      
+      if (mobileMenu.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+        iconHamburger.style.display = 'none';
+        iconClose.style.display = 'block';
+      } else {
+        document.body.style.overflow = 'auto';
+        iconHamburger.style.display = 'block';
+        iconClose.style.display = 'none';
+      }
+    }
+
+    function toggleWaMenu() {
+      const waMenu = document.getElementById('waMenu');
+      waMenu.classList.toggle('active');
+    }
+
+    let currentTestimonial = 0;
+    const totalTestimonials = document.querySelectorAll('.testimonial-slide').length;
+    const track = document.getElementById('testimonialTrack');
+
+    function scrollTestimonials(direction) {
+      currentTestimonial += direction;
+      if (currentTestimonial < 0) currentTestimonial = totalTestimonials - 1; 
+      else if (currentTestimonial >= totalTestimonials) currentTestimonial = 0; 
+      track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+    }
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+    track.addEventListener('touchend', e => { touchEndX = e.changedTouches[0].screenX; handleSwipe(); }, {passive: true});
+
+    function handleSwipe() {
+      const swipeThreshold = 40;
+      if (touchEndX < touchStartX - swipeThreshold) scrollTestimonials(1);
+      if (touchEndX > touchStartX + swipeThreshold) scrollTestimonials(-1);
+    }
+
+    function changeMap(card) {
+      document.querySelectorAll('.branch-card').forEach(c => {
+        c.classList.remove('active');
+        const hint = c.querySelector('.branch-map-hint');
+        if(hint) hint.innerHTML = 'Lihat Peta →';
+      });
+
+      card.classList.add('active');
+      const activeHint = card.querySelector('.branch-map-hint');
+      if(activeHint) activeHint.innerHTML = 'Peta Ditampilkan';
+
+      document.getElementById('mainMap').src = card.getAttribute('data-src');
+      document.getElementById('mapLink').href = card.getAttribute('data-link');
+    }
+  </script>
+
+</body>
+</html>
