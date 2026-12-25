@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog & Harga - Zhu Brows & House of Treatment</title>
+  <title>Katalog &amp; Harga Treatment Salon Samarinda | Zhu Brows</title>
   
-  <meta name="description" content="Katalog harga dan perawatan di Zhu Brows & House of Treatment Samarinda. Tersedia Facial, Sulam Alis, Hair Spa, Massage, dan Bridal Package.">
+  <meta name="description" content="Daftar harga perawatan ZHU Samarinda: hair spa, hair mask, manicure pedicure, nail art, waxing, IPL, Balinese massage, eyelash, dan sulam alis.">
+  <link rel="canonical" href="https://zhutreatment.com/katalog" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zhu Brows &amp; House of Treatment" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Katalog &amp; Harga Treatment Salon Samarinda | Zhu Brows" />
+  <meta property="og:description" content="Daftar harga perawatan ZHU Samarinda: hair spa, hair mask, manicure pedicure, nail art, waxing, IPL, Balinese massage, eyelash, dan sulam alis." />
+  <meta property="og:url" content="https://zhutreatment.com/katalog" />
+  <meta property="og:image" content="https://zhutreatment.com/salon-zhu-samarinda-tampak-depan.webp" />
+  <meta property="og:image:width" content="1000" />
+  <meta property="og:image:height" content="1000" />
+  <meta name="twitter:card" content="summary_large_image" />
   
   <link rel="icon" type="image/webp" href="logo.webp" />
   
@@ -18,36 +30,65 @@
   <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="style.css"></noscript>
   
-  <!-- SCHEMA MARKUP LOCAL BUSINESS (UPDATED) -->
+  <!-- SCHEMA MARKUP -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HealthAndBeautyBusiness",
-    "name": "Zhu Brows & House of Treatment",
-    "image": "https://zhutreatment.com/logo.webp",
-    "@id": "https://zhutreatment.com",
-    "url": "https://zhutreatment.com",
-    "telephone": "+6281155504588",
-    "priceRange": "Rp",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Jl. Mulawarman (Sebelah Depot 88)",
-      "addressLocality": "Samarinda",
-      "addressRegion": "Kalimantan Timur",
-      "postalCode": "75111",
-      "addressCountry": "ID"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "09:30",
-        "closes": "19:00"
+        "@type": "Organization",
+        "@id": "https://zhutreatment.com/#organization",
+        "name": "Zhu Brows & House of Treatment",
+        "url": "https://zhutreatment.com/",
+        "logo": "https://zhutreatment.com/logo.webp",
+        "foundingDate": "2017",
+        "sameAs": [
+          "https://www.instagram.com/zhutreatment",
+          "https://www.instagram.com/zhubrows.houseoftreatment",
+          "https://www.tiktok.com/@zhutreatment",
+          "https://www.tiktok.com/@zhubrowstreatmentsmd"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://zhutreatment.com/#website",
+        "url": "https://zhutreatment.com/",
+        "name": "Zhu Brows & House of Treatment",
+        "inLanguage": "id",
+        "publisher": {
+          "@id": "https://zhutreatment.com/#organization"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://zhutreatment.com/katalog",
+        "url": "https://zhutreatment.com/katalog",
+        "name": "Katalog & Harga Treatment",
+        "inLanguage": "id",
+        "isPartOf": {
+          "@id": "https://zhutreatment.com/#website"
+        },
+        "about": {
+          "@id": "https://zhutreatment.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://zhutreatment.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Katalog & Harga",
+            "item": "https://zhutreatment.com/katalog"
+          }
+        ]
       }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/zhutreatment",
-      "https://www.instagram.com/zhubrows.houseoftreatment"
     ]
   }
   </script>
@@ -87,14 +128,9 @@
   </div>
 
   <div class="floating-wa-container">
-    <div class="floating-wa-menu" id="waMenu">
-      <a href="https://wa.me/6281155504588" target="_blank" class="floating-wa-item">
-        Admin
-      </a>
-    </div>
-    <button class="floating-wa-btn" onclick="toggleWaMenu()" aria-label="Hubungi WhatsApp">
+    <a href="https://wa.me/6281155504588" target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Hubungi kami via WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </button>
+    </a>
   </div>
 
   <section class="page-header">
@@ -188,11 +224,6 @@
         iconHamburger.style.display = 'block';
         iconClose.style.display = 'none';
       }
-    }
-
-    function toggleWaMenu() {
-      const waMenu = document.getElementById('waMenu');
-      waMenu.classList.toggle('active');
     }
 
     // ==========================================
@@ -291,8 +322,6 @@
       const listContainer = document.getElementById('productList');
       const searchQuery = document.getElementById('searchInput').value.toLowerCase();
       
-      listContainer.innerHTML = ''; 
-
       const filteredProducts = products.filter(product => {
         const matchSearch = product.name.toLowerCase().includes(searchQuery) || product.desc.toLowerCase().includes(searchQuery);
         const matchCategory = currentCategory === 'Semua' || product.cat === currentCategory;
@@ -306,7 +335,7 @@
         return;
       }
 
-            filteredProducts.forEach(product => {
+      const cards = filteredProducts.map(product => {
         const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(product.price);
         
         // SVG Chevron
@@ -315,9 +344,9 @@
         // Pesan WhatsApp Otomatis
         const waMessage = encodeURIComponent(`Halo Admin ZHU, saya ingin bertanya tentang perawatan ${product.name}. Apakah ada jadwal yang tersedia?`);
         
-        const productHTML = `
+        return `
           <div class="product-item">
-            <button class="product-header" onclick="toggleAccordion(this)" aria-expanded="false">
+            <button class="product-header" aria-expanded="false">
               <div class="product-name">
                 ${chevronSVG}
                 <span>${product.name}</span>
@@ -325,6 +354,7 @@
               <div class="product-price">${formattedPrice} <span>/ ${product.unit}</span></div>
             </button>
             <div class="product-desc-container">
+              <div class="product-desc-inner">
               <div class="product-desc">
                 <p>${product.desc}</p>
                 
@@ -335,11 +365,17 @@
                 </a>
 
               </div>
+              </div>
             </div>
           </div>
         `;
-        listContainer.innerHTML += productHTML;
       });
+
+      // Dua kolom tetap: membuka satu kartu tidak memindahkan kartu ke kolom lain
+      const half = Math.ceil(cards.length / 2);
+      listContainer.innerHTML = [cards.slice(0, half), cards.slice(half)]
+        .map(column => `<div class="product-column">${column.join('')}</div>`)
+        .join('');
     }
 
     function filterProducts() {
@@ -359,15 +395,19 @@
       renderProducts();
     });
 
-    // Fungsi khusus untuk mengatur buka-tutup akordeon dan atribut aksesibilitas
-    function toggleAccordion(buttonElement) {
-      const productItem = buttonElement.parentElement;
-      productItem.classList.toggle('active');
-      
-      // Mengubah atribut aria-expanded untuk Screen Reader (Tunanetra)
-      const isExpanded = productItem.classList.contains('active');
-      buttonElement.setAttribute('aria-expanded', isExpanded);
-    }
+    // Klik di bagian mana pun pada kartu akan membuka / menutup deskripsinya.
+    // Tombol di dalam kartu tetap bisa dipakai lewat keyboard (Enter / Spasi).
+    document.getElementById('productList').addEventListener('click', event => {
+      const productItem = event.target.closest('.product-item');
+      if (!productItem || event.target.closest('a')) return;
+
+      // Jangan menutup kartu saat pengunjung sedang menyeleksi teks deskripsi
+      const selection = window.getSelection();
+      if (!selection.isCollapsed && event.target.closest('.product-desc')) return;
+
+      const isExpanded = productItem.classList.toggle('active');
+      productItem.querySelector('.product-header').setAttribute('aria-expanded', isExpanded);
+    });
 
   </script>
 
